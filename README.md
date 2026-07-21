@@ -1,5 +1,25 @@
 # Airbnb Price Prediction System
 
+## 🏡 Airbnb Price Prediction & Valuation Engine
+
+![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-2.0+-000000?style=for-the-badge&logo=flask&logoColor=white)
+![PyTorch/Keras](https://img.shields.io/badge/Neural_Networks-Deep_Learning-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-ML_&_Ensembles-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue.style=for-the-badge)
+
+> An end-to-end Machine Learning and Deep Learning system that predicts Airbnb listing prices using structured features, geospatial location data, and NLP sentiment analysis on customer reviews—complete with a live Flask web application and API interface.
+
+---
+
+## 📊 Visual Dashboard Highlights
+
+| Model Comparison | Sentiment Analysis Impact |
+| :---: | :---: |
+| ![Model Benchmark Plots](plots_stacked/actual_vs_predicted.png) | ![Sentiment Analysis Results](sentiment_analysis_results.png) |
+
+---
+
 This project implements a machine learning system for predicting Airbnb listing prices using multiple models:
 - Neural Network
 - Random Forest
