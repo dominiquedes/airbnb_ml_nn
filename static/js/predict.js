@@ -1,200 +1,262 @@
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('prediction-form');
     const resultsContainer = document.getElementById('results');
+    const addressInput = document.getElementById('address');
+    const suggestionsEl = document.getElementById('address-suggestions');
+    const neighbourhoodSelect = document.getElementById('closest_neighbourhood');
+    const boroughSelect = document.getElementById('neighbourhood');
+    const latitudeInput = document.getElementById('latitude');
+    const longitudeInput = document.getElementById('longitude');
+
     let map;
     let marker;
-    let autocomplete;
-    let geocoder;
+    let neighborhoodCoords = {};
+    let searchTimer;
+    let searchToken = 0;
 
-    // Initialize Google Maps and Places
-    function initMap() {
-        // Create map centered on New York City
-        map = new google.maps.Map(document.getElementById('map'), {
-            center: { lat: 40.7128, lng: -74.0060 },
-            zoom: 12,
-            styles: [
-                {
-                    "featureType": "poi",
-                    "stylers": [{ "visibility": "off" }]
-                }
-            ]
-        });
+    function setCoordinates(lat, lng) {
+        latitudeInput.value = Number(lat).toFixed(6);
+        longitudeInput.value = Number(lng).toFixed(6);
+    }
 
-        // Initialize marker
-        marker = new google.maps.Marker({
-            map: map,
-            draggable: true,
-            animation: google.maps.Animation.DROP
-        });
-
-        // Initialize geocoder
-        geocoder = new google.maps.Geocoder();
-
-        // Initialize autocomplete with enhanced options
-        autocomplete = new google.maps.places.Autocomplete(
-            document.getElementById('address'),
-            { 
-                types: ['address'],
-                componentRestrictions: { country: 'us' },
-                bounds: new google.maps.LatLngBounds(
-                    { lat: 40.4774, lng: -74.2591 }, // SW bounds of NYC
-                    { lat: 40.9176, lng: -73.7004 }  // NE bounds of NYC
-                ),
-                fields: ['address_components', 'geometry', 'formatted_address']
+    function nearestNeighborhood(lat, lng) {
+        let best = null;
+        let bestDistance = Infinity;
+        Object.entries(neighborhoodCoords).forEach(([name, coords]) => {
+            const dLat = coords.lat - lat;
+            const dLng = coords.lng - lng;
+            const distance = dLat * dLat + dLng * dLng;
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                best = name;
             }
-        );
+        });
+        return best;
+    }
 
-        // Handle place selection with detailed address components
-        autocomplete.addListener('place_changed', () => {
-            const place = autocomplete.getPlace();
-            if (!place.geometry) {
-                alert('Please select a valid address from the suggestions.');
+    function selectNeighborhood(name) {
+        if (!name || !neighborhoodCoords[name]) {
+            return;
+        }
+        neighbourhoodSelect.value = name;
+        const borough = neighborhoodCoords[name].borough;
+        if (borough && Array.from(boroughSelect.options).some(option => option.value === borough)) {
+            boroughSelect.value = borough;
+        }
+    }
+
+    function hideSuggestions() {
+        suggestionsEl.hidden = true;
+        suggestionsEl.innerHTML = '';
+    }
+
+    function placeMarker(lat, lng, pan) {
+        if (!map) {
+            setCoordinates(lat, lng);
+            return;
+        }
+        const latLng = [lat, lng];
+        if (!marker) {
+            marker = L.marker(latLng, { draggable: true }).addTo(map);
+            marker.on('dragend', () => {
+                const position = marker.getLatLng();
+                setCoordinates(position.lat, position.lng);
+                selectNeighborhood(nearestNeighborhood(position.lat, position.lng));
+                reverseGeocode(position.lat, position.lng);
+            });
+        } else {
+            marker.setLatLng(latLng);
+        }
+        if (pan) {
+            map.setView(latLng, Math.max(map.getZoom(), 15));
+        }
+        setCoordinates(lat, lng);
+    }
+
+    function showSuggestions(results) {
+        suggestionsEl.innerHTML = '';
+        if (!results.length) {
+            const empty = document.createElement('li');
+            empty.className = 'suggestion-empty';
+            empty.textContent = 'No matching addresses';
+            suggestionsEl.appendChild(empty);
+            suggestionsEl.hidden = false;
+            return;
+        }
+
+        results.forEach(result => {
+            const item = document.createElement('li');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = result.label;
+            button.addEventListener('click', () => {
+                addressInput.value = result.label;
+                hideSuggestions();
+                placeMarker(result.lat, result.lng, true);
+                selectNeighborhood(nearestNeighborhood(result.lat, result.lng));
+            });
+            item.appendChild(button);
+            suggestionsEl.appendChild(item);
+        });
+        suggestionsEl.hidden = false;
+    }
+
+    async function geocode(query) {
+        const response = await fetch('/api/geocode?q=' + encodeURIComponent(query));
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.message || 'Address search failed');
+        }
+        return data;
+    }
+
+    async function reverseGeocode(lat, lng) {
+        try {
+            const response = await fetch(
+                `/api/reverse_geocode?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}`
+            );
+            if (!response.ok) {
                 return;
             }
-
-            // Update map and marker
-            map.setCenter(place.geometry.location);
-            map.setZoom(16);
-            marker.setPosition(place.geometry.location);
-
-            // Update hidden coordinate fields
-            document.getElementById('latitude').value = place.geometry.location.lat();
-            document.getElementById('longitude').value = place.geometry.location.lng();
-
-            // Extract and set neighborhood if available
-            const addressComponents = place.address_components;
-            for (const component of addressComponents) {
-                if (component.types.includes('sublocality_level_1')) {
-                    const neighborhood = component.long_name;
-                    const neighborhoodSelect = document.getElementById('neighbourhood');
-                    const option = Array.from(neighborhoodSelect.options).find(opt => 
-                        opt.text.toLowerCase().includes(neighborhood.toLowerCase())
-                    );
-                    if (option) {
-                        neighborhoodSelect.value = option.value;
-                    }
-                }
+            const data = await response.json();
+            if (data.label) {
+                addressInput.value = data.label;
             }
+        } catch (error) {
+            console.warn(error);
+        }
+    }
 
-            // Add a small bounce animation to the marker
-            marker.setAnimation(google.maps.Animation.BOUNCE);
-            setTimeout(() => {
-                marker.setAnimation(null);
-            }, 750);
-        });
-
-        // Handle marker drag with reverse geocoding
-        marker.addListener('dragend', () => {
-            const position = marker.getPosition();
-            document.getElementById('latitude').value = position.lat();
-            document.getElementById('longitude').value = position.lng();
-            
-            // Reverse geocode to update address
-            geocoder.geocode({ location: position }, (results, status) => {
-                if (status === 'OK' && results[0]) {
-                    document.getElementById('address').value = results[0].formatted_address;
-                    
-                    // Update neighborhood if available
-                    const addressComponents = results[0].address_components;
-                    for (const component of addressComponents) {
-                        if (component.types.includes('sublocality_level_1')) {
-                            const neighborhood = component.long_name;
-                            const neighborhoodSelect = document.getElementById('neighbourhood');
-                            const option = Array.from(neighborhoodSelect.options).find(opt => 
-                                opt.text.toLowerCase().includes(neighborhood.toLowerCase())
-                            );
-                            if (option) {
-                                neighborhoodSelect.value = option.value;
-                            }
-                        }
-                    }
-                }
-            });
-        });
-
-        // Add click listener to map
-        map.addListener('click', (event) => {
-            marker.setPosition(event.latLng);
-            document.getElementById('latitude').value = event.latLng.lat();
-            document.getElementById('longitude').value = event.latLng.lng();
-            
-            // Reverse geocode the clicked location
-            geocoder.geocode({ location: event.latLng }, (results, status) => {
-                if (status === 'OK' && results[0]) {
-                    document.getElementById('address').value = results[0].formatted_address;
-                }
-            });
+    function initMap() {
+        if (typeof L === 'undefined') {
+            return;
+        }
+        map = L.map('map', { scrollWheelZoom: false }).setView([40.7128, -74.006], 12);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
+            subdomains: 'abcd',
+            maxZoom: 20
+        }).addTo(map);
+        map.on('click', (event) => {
+            hideSuggestions();
+            placeMarker(event.latlng.lat, event.latlng.lng, false);
+            selectNeighborhood(nearestNeighborhood(event.latlng.lat, event.latlng.lng));
+            reverseGeocode(event.latlng.lat, event.latlng.lng);
         });
     }
 
-    // Initialize map when the page loads
     initMap();
 
-    // Add input event listener for address field
-    const addressInput = document.getElementById('address');
+    fetch('/static/data/neighborhood_coords.json')
+        .then(response => response.json())
+        .then(data => {
+            neighborhoodCoords = data;
+        })
+        .catch(error => console.warn('Could not load neighbourhood coordinates', error));
+
     addressInput.addEventListener('input', () => {
-        // Clear coordinates when user starts typing
-        document.getElementById('latitude').value = '';
-        document.getElementById('longitude').value = '';
+        latitudeInput.value = '';
+        longitudeInput.value = '';
+        const query = addressInput.value.trim();
+        clearTimeout(searchTimer);
+        if (query.length < 3) {
+            hideSuggestions();
+            return;
+        }
+        searchTimer = setTimeout(async () => {
+            const token = ++searchToken;
+            try {
+                const results = await geocode(query);
+                if (token !== searchToken) {
+                    return;
+                }
+                showSuggestions(results);
+            } catch (error) {
+                if (token === searchToken) {
+                    hideSuggestions();
+                }
+            }
+        }, 700);
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('.address-field')) {
+            hideSuggestions();
+        }
+    });
+
+    neighbourhoodSelect.addEventListener('change', () => {
+        const coords = neighborhoodCoords[neighbourhoodSelect.value];
+        if (!coords) {
+            return;
+        }
+        placeMarker(coords.lat, coords.lng, true);
+        if (coords.borough) {
+            boroughSelect.value = coords.borough;
+        }
     });
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        
-        // Validate coordinates
-        const latitude = document.getElementById('latitude').value;
-        const longitude = document.getElementById('longitude').value;
-        
-        if (!latitude || !longitude) {
-            alert('Please select a valid address from the suggestions.');
-            return;
-        }
-        
-        // Show loading state
+
         const submitButton = form.querySelector('button[type="submit"]');
         const originalText = submitButton.textContent;
         submitButton.textContent = 'Predicting...';
         submitButton.disabled = true;
 
         try {
-            // Get form data with only required features
+            if (!latitudeInput.value || !longitudeInput.value) {
+                const query = addressInput.value.trim();
+                if (query.length >= 3) {
+                    try {
+                        const results = await geocode(query);
+                        if (results[0]) {
+                            addressInput.value = results[0].label;
+                            placeMarker(results[0].lat, results[0].lng, true);
+                            selectNeighborhood(nearestNeighborhood(results[0].lat, results[0].lng));
+                        }
+                    } catch (error) {
+                        console.warn(error);
+                    }
+                }
+            }
+
+            if (!latitudeInput.value || !longitudeInput.value) {
+                const coords = neighborhoodCoords[neighbourhoodSelect.value];
+                if (coords) {
+                    placeMarker(coords.lat, coords.lng, true);
+                }
+            }
+
+            const latitude = latitudeInput.value;
+            const longitude = longitudeInput.value;
+            if (!latitude || !longitude) {
+                alert('Search for an address or choose a closest neighbourhood.');
+                return;
+            }
+
             const formData = {
                 room_type: form.room_type.value,
-                neighbourhood_cleansed: document.getElementById('closest_neighbourhood').value,
+                neighbourhood_cleansed: neighbourhoodSelect.value,
                 property_type: form.property_type.value,
                 host_is_superhost: form.host_is_superhost.checked ? 1 : 0,
-                accommodates: parseInt(form.accommodates.value),
+                accommodates: parseInt(form.accommodates.value, 10),
                 bathrooms: parseFloat(form.bathrooms.value),
-                bedrooms: parseInt(form.bedrooms.value),
-                beds: parseInt(form.beds.value),
+                bedrooms: parseInt(form.bedrooms.value, 10),
+                beds: parseInt(form.beds.value, 10),
                 latitude: parseFloat(latitude),
                 longitude: parseFloat(longitude),
-                minimum_nights: parseInt(form.minimum_nights.value),
+                minimum_nights: parseInt(form.minimum_nights.value, 10),
                 number_of_reviews: 25.94,
                 review_scores_rating: 4.72,
                 review_scores_cleanliness: 4.66,
                 review_scores_value: 4.64,
-                // Count selected amenities
                 essential_amenities: document.querySelectorAll('input[name="essential_amenities"]:checked').length,
                 safety_amenities: document.querySelectorAll('input[name="safety_amenities"]:checked').length,
                 luxury_amenities: document.querySelectorAll('input[name="luxury_amenities"]:checked').length,
                 outdoor_amenities: document.querySelectorAll('input[name="outdoor_amenities"]:checked').length
             };
 
-            // Log the data types of all numerical fields for debugging
-            console.log('Data types check:', {
-                accommodates: typeof formData.accommodates,
-                bathrooms: typeof formData.bathrooms,
-                bedrooms: typeof formData.bedrooms,
-                beds: typeof formData.beds,
-                latitude: typeof formData.latitude,
-                longitude: typeof formData.longitude,
-                minimum_nights: typeof formData.minimum_nights,
-                number_of_reviews: typeof formData.number_of_reviews,
-                review_scores_rating: typeof formData.review_scores_rating
-            });
-
-            // Make API request
             const response = await fetch('/api/predict', {
                 method: 'POST',
                 headers: {
@@ -202,33 +264,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 body: JSON.stringify(formData)
             });
-
-            if (!response.ok) {
-                const errorData = await response.json();
-                throw new Error(errorData.error || 'Failed to get prediction');
-            }
-
             const data = await response.json();
-            
-            if (data.status === 'success') {
-                // Update results
-                document.getElementById('rf-price').textContent = `$${data.prediction.toFixed(2)}`;
-                
-                // Show results
-                resultsContainer.style.display = 'block';
-                
-                // Scroll to results
-                resultsContainer.scrollIntoView({ behavior: 'smooth' });
-            } else {
-                throw new Error(data.message || 'Failed to get prediction');
+
+            if (!response.ok || data.status !== 'success') {
+                throw new Error(data.message || data.error || 'Failed to get prediction');
             }
 
+            document.getElementById('rf-price').textContent = `$${data.prediction.toFixed(2)}`;
+            resultsContainer.style.display = 'block';
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
         } catch (error) {
             alert(error.message);
         } finally {
-            // Reset button state
             submitButton.textContent = originalText;
             submitButton.disabled = false;
         }
     });
-}); 
+});

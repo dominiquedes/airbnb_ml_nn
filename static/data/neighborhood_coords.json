@@ -1,0 +1,1117 @@
+{
+  "Allerton": {
+    "lat": 40.864767,
+    "lng": -73.858555,
+    "borough": "Bronx"
+  },
+  "Arden Heights": {
+    "lat": 40.549912,
+    "lng": -74.173195,
+    "borough": "Staten Island"
+  },
+  "Arrochar": {
+    "lat": 40.592801,
+    "lng": -74.071476,
+    "borough": "Staten Island"
+  },
+  "Arverne": {
+    "lat": 40.592886,
+    "lng": -73.795342,
+    "borough": "Queens"
+  },
+  "Astoria": {
+    "lat": 40.764283,
+    "lng": -73.920658,
+    "borough": "Queens"
+  },
+  "Bath Beach": {
+    "lat": 40.605081,
+    "lng": -74.008389,
+    "borough": "Brooklyn"
+  },
+  "Battery Park City": {
+    "lat": 40.711233,
+    "lng": -74.016012,
+    "borough": "Manhattan"
+  },
+  "Bay Ridge": {
+    "lat": 40.631022,
+    "lng": -74.025411,
+    "borough": "Brooklyn"
+  },
+  "Bay Terrace": {
+    "lat": 40.784464,
+    "lng": -73.783915,
+    "borough": "Queens"
+  },
+  "Bay Terrace, Staten Island": {
+    "lat": 40.56323,
+    "lng": -74.144842,
+    "borough": "Staten Island"
+  },
+  "Baychester": {
+    "lat": 40.871937,
+    "lng": -73.842078,
+    "borough": "Bronx"
+  },
+  "Bayside": {
+    "lat": 40.761744,
+    "lng": -73.770283,
+    "borough": "Queens"
+  },
+  "Bayswater": {
+    "lat": 40.607627,
+    "lng": -73.761385,
+    "borough": "Queens"
+  },
+  "Bedford-Stuyvesant": {
+    "lat": 40.687054,
+    "lng": -73.938081,
+    "borough": "Brooklyn"
+  },
+  "Belle Harbor": {
+    "lat": 40.577991,
+    "lng": -73.849903,
+    "borough": "Queens"
+  },
+  "Bellerose": {
+    "lat": 40.730397,
+    "lng": -73.727524,
+    "borough": "Queens"
+  },
+  "Belmont": {
+    "lat": 40.855096,
+    "lng": -73.886945,
+    "borough": "Bronx"
+  },
+  "Bensonhurst": {
+    "lat": 40.611955,
+    "lng": -73.994424,
+    "borough": "Brooklyn"
+  },
+  "Bergen Beach": {
+    "lat": 40.625384,
+    "lng": -73.911367,
+    "borough": "Brooklyn"
+  },
+  "Boerum Hill": {
+    "lat": 40.686709,
+    "lng": -73.985954,
+    "borough": "Brooklyn"
+  },
+  "Borough Park": {
+    "lat": 40.638335,
+    "lng": -73.995712,
+    "borough": "Brooklyn"
+  },
+  "Breezy Point": {
+    "lat": 40.567565,
+    "lng": -73.86965,
+    "borough": "Queens"
+  },
+  "Briarwood": {
+    "lat": 40.710673,
+    "lng": -73.812926,
+    "borough": "Queens"
+  },
+  "Brighton Beach": {
+    "lat": 40.579121,
+    "lng": -73.961281,
+    "borough": "Brooklyn"
+  },
+  "Bronxdale": {
+    "lat": 40.855271,
+    "lng": -73.864963,
+    "borough": "Bronx"
+  },
+  "Brooklyn Heights": {
+    "lat": 40.694569,
+    "lng": -73.994275,
+    "borough": "Brooklyn"
+  },
+  "Brownsville": {
+    "lat": 40.663811,
+    "lng": -73.912473,
+    "borough": "Brooklyn"
+  },
+  "Bull's Head": {
+    "lat": 40.61131,
+    "lng": -74.164401,
+    "borough": "Staten Island"
+  },
+  "Bushwick": {
+    "lat": 40.695885,
+    "lng": -73.920017,
+    "borough": "Brooklyn"
+  },
+  "Cambria Heights": {
+    "lat": 40.693642,
+    "lng": -73.735069,
+    "borough": "Queens"
+  },
+  "Canarsie": {
+    "lat": 40.638876,
+    "lng": -73.901287,
+    "borough": "Brooklyn"
+  },
+  "Carroll Gardens": {
+    "lat": 40.680742,
+    "lng": -73.996157,
+    "borough": "Brooklyn"
+  },
+  "Castle Hill": {
+    "lat": 40.817238,
+    "lng": -73.850089,
+    "borough": "Bronx"
+  },
+  "Castleton Corners": {
+    "lat": 40.616141,
+    "lng": -74.121721,
+    "borough": "Staten Island"
+  },
+  "Chelsea": {
+    "lat": 40.745163,
+    "lng": -73.997726,
+    "borough": "Manhattan"
+  },
+  "Chelsea, Staten Island": {
+    "lat": 40.59598,
+    "lng": -74.18478,
+    "borough": "Staten Island"
+  },
+  "Chinatown": {
+    "lat": 40.71598,
+    "lng": -73.994659,
+    "borough": "Manhattan"
+  },
+  "City Island": {
+    "lat": 40.847985,
+    "lng": -73.787475,
+    "borough": "Bronx"
+  },
+  "Civic Center": {
+    "lat": 40.713494,
+    "lng": -74.003548,
+    "borough": "Manhattan"
+  },
+  "Claremont Village": {
+    "lat": 40.841235,
+    "lng": -73.907511,
+    "borough": "Bronx"
+  },
+  "Clason Point": {
+    "lat": 40.811295,
+    "lng": -73.85607,
+    "borough": "Bronx"
+  },
+  "Clifton": {
+    "lat": 40.619899,
+    "lng": -74.079143,
+    "borough": "Staten Island"
+  },
+  "Clinton Hill": {
+    "lat": 40.687272,
+    "lng": -73.964703,
+    "borough": "Brooklyn"
+  },
+  "Co-op City": {
+    "lat": 40.865052,
+    "lng": -73.823948,
+    "borough": "Bronx"
+  },
+  "Cobble Hill": {
+    "lat": 40.687822,
+    "lng": -73.994984,
+    "borough": "Brooklyn"
+  },
+  "College Point": {
+    "lat": 40.784341,
+    "lng": -73.844954,
+    "borough": "Queens"
+  },
+  "Columbia St": {
+    "lat": 40.685002,
+    "lng": -74.002244,
+    "borough": "Brooklyn"
+  },
+  "Concord": {
+    "lat": 40.602329,
+    "lng": -74.084687,
+    "borough": "Staten Island"
+  },
+  "Concourse": {
+    "lat": 40.826169,
+    "lng": -73.924944,
+    "borough": "Bronx"
+  },
+  "Concourse Village": {
+    "lat": 40.830095,
+    "lng": -73.916777,
+    "borough": "Bronx"
+  },
+  "Coney Island": {
+    "lat": 40.577817,
+    "lng": -73.987655,
+    "borough": "Brooklyn"
+  },
+  "Corona": {
+    "lat": 40.743006,
+    "lng": -73.861701,
+    "borough": "Queens"
+  },
+  "Country Club": {
+    "lat": 40.843764,
+    "lng": -73.820195,
+    "borough": "Bronx"
+  },
+  "Crown Heights": {
+    "lat": 40.672993,
+    "lng": -73.94421,
+    "borough": "Brooklyn"
+  },
+  "Cypress Hills": {
+    "lat": 40.682356,
+    "lng": -73.881671,
+    "borough": "Brooklyn"
+  },
+  "DUMBO": {
+    "lat": 40.703149,
+    "lng": -73.98681,
+    "borough": "Brooklyn"
+  },
+  "Ditmars Steinway": {
+    "lat": 40.775459,
+    "lng": -73.910874,
+    "borough": "Queens"
+  },
+  "Dongan Hills": {
+    "lat": 40.583176,
+    "lng": -74.088336,
+    "borough": "Staten Island"
+  },
+  "Douglaston": {
+    "lat": 40.763436,
+    "lng": -73.739186,
+    "borough": "Queens"
+  },
+  "Downtown Brooklyn": {
+    "lat": 40.694717,
+    "lng": -73.984628,
+    "borough": "Brooklyn"
+  },
+  "Dyker Heights": {
+    "lat": 40.623261,
+    "lng": -74.008823,
+    "borough": "Brooklyn"
+  },
+  "East Elmhurst": {
+    "lat": 40.762638,
+    "lng": -73.878587,
+    "borough": "Queens"
+  },
+  "East Flatbush": {
+    "lat": 40.649862,
+    "lng": -73.936998,
+    "borough": "Brooklyn"
+  },
+  "East Harlem": {
+    "lat": 40.795759,
+    "lng": -73.942627,
+    "borough": "Manhattan"
+  },
+  "East Morrisania": {
+    "lat": 40.833195,
+    "lng": -73.888314,
+    "borough": "Bronx"
+  },
+  "East New York": {
+    "lat": 40.668183,
+    "lng": -73.88405,
+    "borough": "Brooklyn"
+  },
+  "East Village": {
+    "lat": 40.726921,
+    "lng": -73.984368,
+    "borough": "Manhattan"
+  },
+  "Eastchester": {
+    "lat": 40.880103,
+    "lng": -73.836815,
+    "borough": "Bronx"
+  },
+  "Edenwald": {
+    "lat": 40.889248,
+    "lng": -73.84048,
+    "borough": "Bronx"
+  },
+  "Edgemere": {
+    "lat": 40.595804,
+    "lng": -73.774744,
+    "borough": "Queens"
+  },
+  "Elmhurst": {
+    "lat": 40.739394,
+    "lng": -73.878617,
+    "borough": "Queens"
+  },
+  "Eltingville": {
+    "lat": 40.541482,
+    "lng": -74.154423,
+    "borough": "Staten Island"
+  },
+  "Emerson Hill": {
+    "lat": 40.606345,
+    "lng": -74.128627,
+    "borough": "Staten Island"
+  },
+  "Far Rockaway": {
+    "lat": 40.598127,
+    "lng": -73.75607,
+    "borough": "Queens"
+  },
+  "Fieldston": {
+    "lat": 40.891656,
+    "lng": -73.902071,
+    "borough": "Bronx"
+  },
+  "Financial District": {
+    "lat": 40.707055,
+    "lng": -74.008544,
+    "borough": "Manhattan"
+  },
+  "Flatbush": {
+    "lat": 40.645431,
+    "lng": -73.960394,
+    "borough": "Brooklyn"
+  },
+  "Flatiron District": {
+    "lat": 40.741895,
+    "lng": -73.989231,
+    "borough": "Manhattan"
+  },
+  "Flatlands": {
+    "lat": 40.624827,
+    "lng": -73.930243,
+    "borough": "Brooklyn"
+  },
+  "Flushing": {
+    "lat": 40.754059,
+    "lng": -73.820515,
+    "borough": "Queens"
+  },
+  "Fordham": {
+    "lat": 40.862001,
+    "lng": -73.895252,
+    "borough": "Bronx"
+  },
+  "Forest Hills": {
+    "lat": 40.721231,
+    "lng": -73.847802,
+    "borough": "Queens"
+  },
+  "Fort Greene": {
+    "lat": 40.689867,
+    "lng": -73.974316,
+    "borough": "Brooklyn"
+  },
+  "Fort Hamilton": {
+    "lat": 40.618508,
+    "lng": -74.032547,
+    "borough": "Brooklyn"
+  },
+  "Fort Wadsworth": {
+    "lat": 40.59324,
+    "lng": -74.0608,
+    "borough": "Staten Island"
+  },
+  "Fresh Meadows": {
+    "lat": 40.742217,
+    "lng": -73.786242,
+    "borough": "Queens"
+  },
+  "Gerritsen Beach": {
+    "lat": 40.59072,
+    "lng": -73.92655,
+    "borough": "Brooklyn"
+  },
+  "Glendale": {
+    "lat": 40.702094,
+    "lng": -73.883957,
+    "borough": "Queens"
+  },
+  "Gowanus": {
+    "lat": 40.675429,
+    "lng": -73.989133,
+    "borough": "Brooklyn"
+  },
+  "Gramercy": {
+    "lat": 40.735325,
+    "lng": -73.984746,
+    "borough": "Manhattan"
+  },
+  "Graniteville": {
+    "lat": 40.621847,
+    "lng": -74.157318,
+    "borough": "Staten Island"
+  },
+  "Grant City": {
+    "lat": 40.578063,
+    "lng": -74.109058,
+    "borough": "Staten Island"
+  },
+  "Gravesend": {
+    "lat": 40.598466,
+    "lng": -73.978363,
+    "borough": "Brooklyn"
+  },
+  "Great Kills": {
+    "lat": 40.548977,
+    "lng": -74.150517,
+    "borough": "Staten Island"
+  },
+  "Greenpoint": {
+    "lat": 40.728141,
+    "lng": -73.951483,
+    "borough": "Brooklyn"
+  },
+  "Greenwich Village": {
+    "lat": 40.731391,
+    "lng": -73.997858,
+    "borough": "Manhattan"
+  },
+  "Grymes Hill": {
+    "lat": 40.614356,
+    "lng": -74.090294,
+    "borough": "Staten Island"
+  },
+  "Harlem": {
+    "lat": 40.815064,
+    "lng": -73.947917,
+    "borough": "Manhattan"
+  },
+  "Hell's Kitchen": {
+    "lat": 40.761355,
+    "lng": -73.992266,
+    "borough": "Manhattan"
+  },
+  "Highbridge": {
+    "lat": 40.836376,
+    "lng": -73.926302,
+    "borough": "Bronx"
+  },
+  "Hollis": {
+    "lat": 40.712583,
+    "lng": -73.762682,
+    "borough": "Queens"
+  },
+  "Holliswood": {
+    "lat": 40.722553,
+    "lng": -73.770247,
+    "borough": "Queens"
+  },
+  "Howard Beach": {
+    "lat": 40.66158,
+    "lng": -73.845681,
+    "borough": "Queens"
+  },
+  "Howland Hook": {
+    "lat": 40.627895,
+    "lng": -74.17174,
+    "borough": "Staten Island"
+  },
+  "Huguenot": {
+    "lat": 40.540235,
+    "lng": -74.167125,
+    "borough": "Staten Island"
+  },
+  "Hunts Point": {
+    "lat": 40.815889,
+    "lng": -73.888265,
+    "borough": "Bronx"
+  },
+  "Inwood": {
+    "lat": 40.865436,
+    "lng": -73.924135,
+    "borough": "Manhattan"
+  },
+  "Jackson Heights": {
+    "lat": 40.751898,
+    "lng": -73.882319,
+    "borough": "Queens"
+  },
+  "Jamaica": {
+    "lat": 40.686398,
+    "lng": -73.785775,
+    "borough": "Queens"
+  },
+  "Jamaica Estates": {
+    "lat": 40.718836,
+    "lng": -73.791003,
+    "borough": "Queens"
+  },
+  "Jamaica Hills": {
+    "lat": 40.712601,
+    "lng": -73.798768,
+    "borough": "Queens"
+  },
+  "Kensington": {
+    "lat": 40.641237,
+    "lng": -73.975951,
+    "borough": "Brooklyn"
+  },
+  "Kew Gardens": {
+    "lat": 40.707859,
+    "lng": -73.831182,
+    "borough": "Queens"
+  },
+  "Kew Gardens Hills": {
+    "lat": 40.725079,
+    "lng": -73.819771,
+    "borough": "Queens"
+  },
+  "Kingsbridge": {
+    "lat": 40.876254,
+    "lng": -73.901843,
+    "borough": "Bronx"
+  },
+  "Kips Bay": {
+    "lat": 40.741938,
+    "lng": -73.979067,
+    "borough": "Manhattan"
+  },
+  "Laurelton": {
+    "lat": 40.676294,
+    "lng": -73.74356,
+    "borough": "Queens"
+  },
+  "Lighthouse Hill": {
+    "lat": 40.576233,
+    "lng": -74.139957,
+    "borough": "Staten Island"
+  },
+  "Little Italy": {
+    "lat": 40.71919,
+    "lng": -73.99678,
+    "borough": "Manhattan"
+  },
+  "Little Neck": {
+    "lat": 40.771601,
+    "lng": -73.733318,
+    "borough": "Queens"
+  },
+  "Long Island City": {
+    "lat": 40.751833,
+    "lng": -73.938951,
+    "borough": "Queens"
+  },
+  "Longwood": {
+    "lat": 40.819766,
+    "lng": -73.902831,
+    "borough": "Bronx"
+  },
+  "Lower East Side": {
+    "lat": 40.718811,
+    "lng": -73.988415,
+    "borough": "Manhattan"
+  },
+  "Manhattan Beach": {
+    "lat": 40.579339,
+    "lng": -73.947345,
+    "borough": "Brooklyn"
+  },
+  "Marble Hill": {
+    "lat": 40.876005,
+    "lng": -73.909432,
+    "borough": "Manhattan"
+  },
+  "Mariners Harbor": {
+    "lat": 40.632808,
+    "lng": -74.159422,
+    "borough": "Staten Island"
+  },
+  "Maspeth": {
+    "lat": 40.728819,
+    "lng": -73.900547,
+    "borough": "Queens"
+  },
+  "Melrose": {
+    "lat": 40.820964,
+    "lng": -73.915864,
+    "borough": "Bronx"
+  },
+  "Middle Village": {
+    "lat": 40.716125,
+    "lng": -73.878154,
+    "borough": "Queens"
+  },
+  "Midland Beach": {
+    "lat": 40.574678,
+    "lng": -74.093366,
+    "borough": "Staten Island"
+  },
+  "Midtown": {
+    "lat": 40.754382,
+    "lng": -73.978237,
+    "borough": "Manhattan"
+  },
+  "Midwood": {
+    "lat": 40.618702,
+    "lng": -73.958239,
+    "borough": "Brooklyn"
+  },
+  "Mill Basin": {
+    "lat": 40.609902,
+    "lng": -73.917106,
+    "borough": "Brooklyn"
+  },
+  "Morningside Heights": {
+    "lat": 40.807564,
+    "lng": -73.961598,
+    "borough": "Manhattan"
+  },
+  "Morris Heights": {
+    "lat": 40.849219,
+    "lng": -73.918215,
+    "borough": "Bronx"
+  },
+  "Morris Park": {
+    "lat": 40.85102,
+    "lng": -73.855182,
+    "borough": "Bronx"
+  },
+  "Morrisania": {
+    "lat": 40.829686,
+    "lng": -73.903419,
+    "borough": "Bronx"
+  },
+  "Mott Haven": {
+    "lat": 40.810592,
+    "lng": -73.920663,
+    "borough": "Bronx"
+  },
+  "Mount Eden": {
+    "lat": 40.841828,
+    "lng": -73.916824,
+    "borough": "Bronx"
+  },
+  "Mount Hope": {
+    "lat": 40.848252,
+    "lng": -73.905401,
+    "borough": "Bronx"
+  },
+  "Murray Hill": {
+    "lat": 40.748292,
+    "lng": -73.976868,
+    "borough": "Manhattan"
+  },
+  "Navy Yard": {
+    "lat": 40.700584,
+    "lng": -73.977971,
+    "borough": "Brooklyn"
+  },
+  "Neponsit": {
+    "lat": 40.569415,
+    "lng": -73.860485,
+    "borough": "Queens"
+  },
+  "New Brighton": {
+    "lat": 40.640544,
+    "lng": -74.090785,
+    "borough": "Staten Island"
+  },
+  "New Dorp": {
+    "lat": 40.56853,
+    "lng": -74.11843,
+    "borough": "Staten Island"
+  },
+  "New Dorp Beach": {
+    "lat": 40.565017,
+    "lng": -74.101012,
+    "borough": "Staten Island"
+  },
+  "New Springville": {
+    "lat": 40.589888,
+    "lng": -74.156817,
+    "borough": "Staten Island"
+  },
+  "NoHo": {
+    "lat": 40.726585,
+    "lng": -73.993083,
+    "borough": "Manhattan"
+  },
+  "Nolita": {
+    "lat": 40.722105,
+    "lng": -73.994922,
+    "borough": "Manhattan"
+  },
+  "North Riverdale": {
+    "lat": 40.906707,
+    "lng": -73.899491,
+    "borough": "Bronx"
+  },
+  "Norwood": {
+    "lat": 40.876024,
+    "lng": -73.880863,
+    "borough": "Bronx"
+  },
+  "Oakwood": {
+    "lat": 40.562372,
+    "lng": -74.123133,
+    "borough": "Staten Island"
+  },
+  "Olinville": {
+    "lat": 40.881944,
+    "lng": -73.865792,
+    "borough": "Bronx"
+  },
+  "Ozone Park": {
+    "lat": 40.679253,
+    "lng": -73.84951,
+    "borough": "Queens"
+  },
+  "Park Slope": {
+    "lat": 40.674184,
+    "lng": -73.979273,
+    "borough": "Brooklyn"
+  },
+  "Parkchester": {
+    "lat": 40.836541,
+    "lng": -73.864578,
+    "borough": "Bronx"
+  },
+  "Pelham Bay": {
+    "lat": 40.849384,
+    "lng": -73.832209,
+    "borough": "Bronx"
+  },
+  "Pelham Gardens": {
+    "lat": 40.864182,
+    "lng": -73.843772,
+    "borough": "Bronx"
+  },
+  "Port Morris": {
+    "lat": 40.808484,
+    "lng": -73.92896,
+    "borough": "Bronx"
+  },
+  "Port Richmond": {
+    "lat": 40.631573,
+    "lng": -74.136158,
+    "borough": "Staten Island"
+  },
+  "Prince's Bay": {
+    "lat": 40.521746,
+    "lng": -74.203771,
+    "borough": "Staten Island"
+  },
+  "Prospect Heights": {
+    "lat": 40.677669,
+    "lng": -73.967806,
+    "borough": "Brooklyn"
+  },
+  "Prospect-Lefferts Gardens": {
+    "lat": 40.659269,
+    "lng": -73.953803,
+    "borough": "Brooklyn"
+  },
+  "Queens Village": {
+    "lat": 40.712486,
+    "lng": -73.741377,
+    "borough": "Queens"
+  },
+  "Randall Manor": {
+    "lat": 40.635948,
+    "lng": -74.111707,
+    "borough": "Staten Island"
+  },
+  "Red Hook": {
+    "lat": 40.677078,
+    "lng": -74.01055,
+    "borough": "Brooklyn"
+  },
+  "Rego Park": {
+    "lat": 40.727017,
+    "lng": -73.859588,
+    "borough": "Queens"
+  },
+  "Richmond Hill": {
+    "lat": 40.693659,
+    "lng": -73.83121,
+    "borough": "Queens"
+  },
+  "Ridgewood": {
+    "lat": 40.703906,
+    "lng": -73.904865,
+    "borough": "Queens"
+  },
+  "Riverdale": {
+    "lat": 40.888321,
+    "lng": -73.91168,
+    "borough": "Bronx"
+  },
+  "Rockaway Beach": {
+    "lat": 40.587475,
+    "lng": -73.813248,
+    "borough": "Queens"
+  },
+  "Roosevelt Island": {
+    "lat": 40.76152,
+    "lng": -73.950495,
+    "borough": "Manhattan"
+  },
+  "Rosebank": {
+    "lat": 40.614254,
+    "lng": -74.069947,
+    "borough": "Staten Island"
+  },
+  "Rosedale": {
+    "lat": 40.659511,
+    "lng": -73.735306,
+    "borough": "Queens"
+  },
+  "Rossville": {
+    "lat": 40.547855,
+    "lng": -74.195021,
+    "borough": "Staten Island"
+  },
+  "Schuylerville": {
+    "lat": 40.837824,
+    "lng": -73.833682,
+    "borough": "Bronx"
+  },
+  "Sea Gate": {
+    "lat": 40.577173,
+    "lng": -74.009259,
+    "borough": "Brooklyn"
+  },
+  "Sheepshead Bay": {
+    "lat": 40.594969,
+    "lng": -73.952074,
+    "borough": "Brooklyn"
+  },
+  "Shore Acres": {
+    "lat": 40.60833,
+    "lng": -74.069816,
+    "borough": "Staten Island"
+  },
+  "Silver Lake": {
+    "lat": 40.621934,
+    "lng": -74.100822,
+    "borough": "Staten Island"
+  },
+  "SoHo": {
+    "lat": 40.724023,
+    "lng": -74.002445,
+    "borough": "Manhattan"
+  },
+  "Soundview": {
+    "lat": 40.824941,
+    "lng": -73.872875,
+    "borough": "Bronx"
+  },
+  "South Beach": {
+    "lat": 40.58836,
+    "lng": -74.086764,
+    "borough": "Staten Island"
+  },
+  "South Ozone Park": {
+    "lat": 40.670344,
+    "lng": -73.806257,
+    "borough": "Queens"
+  },
+  "South Slope": {
+    "lat": 40.664839,
+    "lng": -73.985385,
+    "borough": "Brooklyn"
+  },
+  "Springfield Gardens": {
+    "lat": 40.669433,
+    "lng": -73.760078,
+    "borough": "Queens"
+  },
+  "Spuyten Duyvil": {
+    "lat": 40.881437,
+    "lng": -73.915558,
+    "borough": "Bronx"
+  },
+  "St. Albans": {
+    "lat": 40.697146,
+    "lng": -73.761402,
+    "borough": "Queens"
+  },
+  "St. George": {
+    "lat": 40.642531,
+    "lng": -74.082872,
+    "borough": "Staten Island"
+  },
+  "Stapleton": {
+    "lat": 40.628658,
+    "lng": -74.079025,
+    "borough": "Staten Island"
+  },
+  "Stuyvesant Town": {
+    "lat": 40.732319,
+    "lng": -73.978055,
+    "borough": "Manhattan"
+  },
+  "Sunnyside": {
+    "lat": 40.741692,
+    "lng": -73.921233,
+    "borough": "Queens"
+  },
+  "Sunset Park": {
+    "lat": 40.652541,
+    "lng": -74.003264,
+    "borough": "Brooklyn"
+  },
+  "Theater District": {
+    "lat": 40.759637,
+    "lng": -73.98503,
+    "borough": "Manhattan"
+  },
+  "Throgs Neck": {
+    "lat": 40.822511,
+    "lng": -73.818911,
+    "borough": "Bronx"
+  },
+  "Todt Hill": {
+    "lat": 40.59241,
+    "lng": -74.103362,
+    "borough": "Staten Island"
+  },
+  "Tompkinsville": {
+    "lat": 40.63275,
+    "lng": -74.085872,
+    "borough": "Staten Island"
+  },
+  "Tottenville": {
+    "lat": 40.508154,
+    "lng": -74.242682,
+    "borough": "Staten Island"
+  },
+  "Tremont": {
+    "lat": 40.844475,
+    "lng": -73.890588,
+    "borough": "Bronx"
+  },
+  "Tribeca": {
+    "lat": 40.716866,
+    "lng": -74.007405,
+    "borough": "Manhattan"
+  },
+  "Two Bridges": {
+    "lat": 40.711765,
+    "lng": -73.995234,
+    "borough": "Manhattan"
+  },
+  "Unionport": {
+    "lat": 40.828913,
+    "lng": -73.850337,
+    "borough": "Bronx"
+  },
+  "University Heights": {
+    "lat": 40.858519,
+    "lng": -73.909381,
+    "borough": "Bronx"
+  },
+  "Upper East Side": {
+    "lat": 40.772703,
+    "lng": -73.955199,
+    "borough": "Manhattan"
+  },
+  "Upper West Side": {
+    "lat": 40.789413,
+    "lng": -73.973345,
+    "borough": "Manhattan"
+  },
+  "Van Nest": {
+    "lat": 40.845666,
+    "lng": -73.86585,
+    "borough": "Bronx"
+  },
+  "Vinegar Hill": {
+    "lat": 40.701935,
+    "lng": -73.983213,
+    "borough": "Brooklyn"
+  },
+  "Wakefield": {
+    "lat": 40.894863,
+    "lng": -73.852107,
+    "borough": "Bronx"
+  },
+  "Washington Heights": {
+    "lat": 40.844803,
+    "lng": -73.937677,
+    "borough": "Manhattan"
+  },
+  "West Brighton": {
+    "lat": 40.632089,
+    "lng": -74.113153,
+    "borough": "Staten Island"
+  },
+  "West Farms": {
+    "lat": 40.841351,
+    "lng": -73.882761,
+    "borough": "Bronx"
+  },
+  "West Village": {
+    "lat": 40.734379,
+    "lng": -74.004218,
+    "borough": "Manhattan"
+  },
+  "Westchester Square": {
+    "lat": 40.84189,
+    "lng": -73.847503,
+    "borough": "Bronx"
+  },
+  "Westerleigh": {
+    "lat": 40.617066,
+    "lng": -74.134955,
+    "borough": "Staten Island"
+  },
+  "Whitestone": {
+    "lat": 40.783203,
+    "lng": -73.816538,
+    "borough": "Queens"
+  },
+  "Williamsbridge": {
+    "lat": 40.878105,
+    "lng": -73.858222,
+    "borough": "Bronx"
+  },
+  "Williamsburg": {
+    "lat": 40.712482,
+    "lng": -73.951809,
+    "borough": "Brooklyn"
+  },
+  "Willowbrook": {
+    "lat": 40.598962,
+    "lng": -74.132845,
+    "borough": "Staten Island"
+  },
+  "Windsor Terrace": {
+    "lat": 40.655862,
+    "lng": -73.978758,
+    "borough": "Brooklyn"
+  },
+  "Woodhaven": {
+    "lat": 40.691851,
+    "lng": -73.858003,
+    "borough": "Queens"
+  },
+  "Woodlawn": {
+    "lat": 40.899992,
+    "lng": -73.866724,
+    "borough": "Bronx"
+  },
+  "Woodrow": {
+    "lat": 40.546599,
+    "lng": -74.190611,
+    "borough": "Staten Island"
+  },
+  "Woodside": {
+    "lat": 40.744991,
+    "lng": -73.899575,
+    "borough": "Queens"
+  }
+}

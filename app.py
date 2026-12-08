@@ -1,4 +1,8 @@
 import os
+import time
+import threading
+import urllib.parse
+import urllib.request
 import numpy as np
 import pandas as pd
 import joblib
@@ -195,6 +199,134 @@ def get_listings():
         print(f"Error loading listings: {str(e)}")
         return jsonify({'error': 'Failed to load listings'}), 500
 
+_nominatim_lock = threading.Lock()
+_last_nominatim_call = 0.0
+NOMINATIM_USER_AGENT = "AirbnbPricePredictor/1.0 (educational local demo)"
+NYC_VIEWBOX = "-74.2591,40.9176,-73.7004,40.4774"
+
+
+def _superhost_flag(value):
+    if isinstance(value, str):
+        return 1 if value.strip().lower() in {'t', 'true', '1', 'yes'} else 0
+    try:
+        if pd.isna(value):
+            return 0
+    except TypeError:
+        pass
+    return 1 if value in (1, True) else 0
+
+
+def _nominatim_get(path, params):
+    global _last_nominatim_call
+    url = "https://nominatim.openstreetmap.org/{}?{}".format(
+        path, urllib.parse.urlencode(params)
+    )
+    with _nominatim_lock:
+        wait = 1.05 - (time.time() - _last_nominatim_call)
+        if wait > 0:
+            time.sleep(wait)
+        request_obj = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": NOMINATIM_USER_AGENT,
+                "Accept": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(request_obj, timeout=12) as response:
+                payload = json.load(response)
+        except Exception as exc:
+            raise RuntimeError("Address lookup failed: {}".format(exc)) from exc
+        finally:
+            _last_nominatim_call = time.time()
+    return payload
+
+
+def _format_nominatim_address(item):
+    address = item.get("address") or {}
+    house = address.get("house_number")
+    road = address.get("road") or address.get("pedestrian") or address.get("footway")
+    line = " ".join(part for part in (house, road) if part)
+    if not line:
+        line = item.get("name") or ""
+    area = address.get("suburb") or address.get("neighbourhood") or address.get("quarter")
+    city = address.get("city") or address.get("town") or address.get("hamlet")
+    state = address.get("state")
+    parts = []
+    for part in (line, area, city, state):
+        if part and (not parts or parts[-1].lower() != part.lower()):
+            parts.append(part)
+    return ", ".join(parts) or item.get("display_name", "")
+
+
+@app.route('/api/geocode')
+def geocode_address():
+    query = (request.args.get('q') or '').strip()
+    if len(query) < 3:
+        return jsonify([])
+    try:
+        results = _nominatim_get('search', {
+            'q': query,
+            'format': 'jsonv2',
+            'addressdetails': 1,
+            'limit': 5,
+            'countrycodes': 'us',
+            'viewbox': NYC_VIEWBOX,
+            'bounded': 1,
+        })
+    except Exception as exc:
+        print(f"Geocode error: {exc}")
+        return jsonify({
+            'status': 'error',
+            'message': 'Address search is unavailable right now.'
+        }), 502
+
+    suggestions = []
+    for item in results:
+        try:
+            suggestions.append({
+                'label': _format_nominatim_address(item),
+                'lat': float(item['lat']),
+                'lng': float(item['lon']),
+            })
+        except (KeyError, TypeError, ValueError):
+            continue
+    return jsonify(suggestions)
+
+
+@app.route('/api/reverse_geocode')
+def reverse_geocode_address():
+    try:
+        lat = float(request.args.get('lat'))
+        lng = float(request.args.get('lng'))
+    except (TypeError, ValueError):
+        return jsonify({
+            'status': 'error',
+            'message': 'A map location is required.'
+        }), 400
+    try:
+        result = _nominatim_get('reverse', {
+            'lat': lat,
+            'lon': lng,
+            'format': 'jsonv2',
+            'addressdetails': 1,
+            'zoom': 18,
+        })
+    except Exception as exc:
+        print(f"Reverse geocode error: {exc}")
+        return jsonify({
+            'status': 'error',
+            'message': 'Could not look up that map location.'
+        }), 502
+    if not isinstance(result, dict) or result.get('error'):
+        return jsonify({'label': ''})
+    return jsonify({
+        'label': _format_nominatim_address(result),
+        'lat': lat,
+        'lng': lng,
+    })
+
+
 @app.route('/api/predict', methods=['POST'])
 def predict():
     try:
@@ -204,9 +336,9 @@ def predict():
         # Create DataFrame from input data
         df = pd.DataFrame([data])
         
-        # Convert superhost to numeric
+        # Convert superhost to numeric. The form sends 1/0; older data uses t/f.
         if 'host_is_superhost' in df.columns:
-            df['host_is_superhost_numeric'] = df['host_is_superhost'].map({'t': 1, 'f': 0}).fillna(0)
+            df['host_is_superhost_numeric'] = df['host_is_superhost'].apply(_superhost_flag)
         
         # Engineer features exactly as in ML.py
         # Room and capacity metrics
